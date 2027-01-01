@@ -12,6 +12,12 @@ and the Play Store.
 
 ![Theme](https://img.shields.io/badge/theme-soft%20minimal%20liquid%20glass-blue)
 
+## Download the setup app (APK)
+
+**[Download matcher.apk](https://htmlpreview.github.io/?https://raw.githubusercontent.com/mohittt-vermaa/airtel-extreme-launcher/main/dist/download.html)** - tap the button on that page, install the APK on your phone, open it, and follow the visual setup steps. It finds your TV on Wi-Fi and runs the full setup automatically.
+
+The APK is also stored in [`dist/`](dist/) as `matcher.apk.b64` (base64, because this repo is pushed through a text-only API) with its SHA-256 in `dist/matcher.apk.sha256`.
+
 ## What you get
 
 | Feature | What it does |
