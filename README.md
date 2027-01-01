@@ -18,6 +18,12 @@ and the Play Store.
 
 The APK is also stored in [`dist/`](dist/) as `matcher.apk.b64` (base64, because this repo is pushed through a text-only API) with its SHA-256 in `dist/matcher.apk.sha256`.
 
+## Screenshots
+
+![Liquid glass home](screenshots/01-home.svg)
+
+12 reference images: [screenshots gallery](screenshots/README.md)
+
 ## What you get
 
 | Feature | What it does |
