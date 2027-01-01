@@ -8,7 +8,7 @@ text files, so the APK is stored base64-encoded as `matcher.apk.b64`.
 Open the download page and tap the button - it rebuilds the real
 `matcher.apk` in your browser:
 
-https://htmlpreview.github.io/?https://raw.githubusercontent.com/mohittt-vermaa/airtel-extreme-launcher/main/dist/download.html
+https://raw.githack.com/mohittt-vermaa/airtel-extreme-launcher/main/dist/download.html
 
 ## Manual decode
 
