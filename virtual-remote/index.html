@@ -1,0 +1,90 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>airtel Xstream Remote</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body{height:100dvh;overflow:hidden}
+body{font-family:"Segoe UI",Arial,Helvetica,sans-serif;background:radial-gradient(120% 90% at 50% 0%,#3a3a40,#141417 72%);display:flex;align-items:center;justify-content:center;padding:4px}
+.remote{height:calc(100dvh - 8px);width:min(97vw,430px);display:flex;flex-direction:column;gap:.65dvh;padding:1.1dvh 5% 1dvh;border-radius:34px;color:#eee;position:relative;overflow:hidden;
+background:linear-gradient(105deg,#4b4b50 0%,#26262a 18%,#151518 55%,#232327 88%,#3d3d42 100%);
+box-shadow:0 18px 40px rgba(0,0,0,.85),inset 0 2px 3px rgba(255,255,255,.35),inset 3px 0 6px rgba(255,255,255,.12),inset -3px 0 6px rgba(0,0,0,.7),inset 0 -6px 12px rgba(0,0,0,.8)}
+.remote:before{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 1px,transparent 1px 3px);pointer-events:none}
+button{border:none;cursor:pointer;font-family:inherit;color:#f4f4f6;position:relative;min-height:0;
+background:linear-gradient(180deg,#48484f,#2b2b30 45%,#1b1b1f);
+box-shadow:0 4px 8px rgba(0,0,0,.75),inset 0 2px 2px rgba(255,255,255,.4),inset 0 -4px 6px rgba(0,0,0,.75);
+transition:transform .06s,filter .06s}
+button:active,button.held{transform:translateY(2px) scale(.96);filter:brightness(1.4)}
+button{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.mic{height:1.8dvh;text-align:center;color:#9a9aa2;font-size:1.05dvh;letter-spacing:.45dvh}
+.dot{width:.9dvh;height:.9dvh;border-radius:50%;background:#666;display:inline-block}.dot.on{background:#35c759;box-shadow:0 0 10px #35c759}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5%;align-items:center}
+.mode{height:7.2dvh;border-radius:50%;font-size:1.9dvh;font-weight:700}.mode span{color:#ff2020;text-shadow:0 0 8px rgba(255,0,0,.55)}
+.pill{height:4.2dvh;border-radius:999px;font-size:1.8dvh}.rec i{color:#ff2020;font-style:normal}
+.dpad{margin:0 auto;height:22.2dvh;aspect-ratio:1;border-radius:50%;position:relative;flex:none;
+background:radial-gradient(circle at 50% 38%,#35353b,#1c1c20 62%,#101013);
+box-shadow:0 12px 24px rgba(0,0,0,.85),inset 0 3px 5px rgba(255,255,255,.3),inset 0 -10px 16px rgba(0,0,0,.85),inset 0 0 0 3px #3a3a40}
+.dpad button{position:absolute;background:transparent;box-shadow:none;font-size:1.9dvh;width:30%;height:30%;border-radius:50%;color:#ddd}
+#up{top:1%;left:35%}#down{bottom:1%;left:35%}#left{left:1%;top:35%}#right{right:1%;top:35%}
+#ok{left:31%;top:31%;width:38%;height:38%;font-size:2dvh;font-weight:700;background:radial-gradient(circle at 50% 32%,#43434b,#26262b 60%,#151519);box-shadow:0 7px 14px rgba(0,0,0,.8),inset 0 3px 4px rgba(255,255,255,.35),inset 0 -6px 9px rgba(0,0,0,.8),inset 0 0 0 3px #45454d}
+.round{height:6.6dvh;width:6.6dvh;border-radius:50%;font-size:2.2dvh;margin:0 auto}
+.assistant{font-size:1.5dvh;letter-spacing:-2px}.assistant b:nth-child(1){color:#4285f4}.assistant b:nth-child(2){color:#ea4335}.assistant b:nth-child(3){color:#fbbc05}.assistant b:nth-child(4){color:#34a853}
+.volch{display:grid;grid-template-columns:1fr 20% 1fr;gap:6%;align-items:center;height:7.6dvh}
+.rocker{height:100%;border-radius:999px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.rocker button{background:transparent;box-shadow:none;font-size:2.3dvh;line-height:1;padding:.2dvh 0}
+.rocker small{text-align:center;color:#b9b9c1;font-size:1.25dvh;letter-spacing:2px}
+.home{height:7dvh;width:7dvh;margin:0 auto;border-radius:50%;color:#ff2020;font-size:3dvh;text-shadow:0 0 10px rgba(255,0,0,.5)}
+.apps{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:3%}
+.app{height:4.8dvh;border-radius:10px;font-size:1.65dvh;font-weight:800;background:linear-gradient(180deg,#303036,#151519)}
+.nf{color:#e50914}.yt i{background:#f00;border-radius:5px;padding:1px 6px;font-style:normal;margin-right:3px;color:#fff}.pr{color:#00a8e1;font-size:1.5dvh}
+.nums{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.7dvh 7%}
+.num{height:4.1dvh;border-radius:999px;font-size:2dvh}
+.brand{height:3dvh;text-align:center;font-size:2.3dvh;line-height:3dvh}.brand b{color:#ff2020}.brand span{font-weight:300}
+.typebox{display:flex;gap:2%;height:5.4dvh;position:relative;z-index:2}
+#kb{flex:1;min-width:0;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);font-size:16px;background:rgba(255,255,255,.12);color:#fff;outline:none;box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
+#kb::placeholder{color:#bbb}
+.typebox button{border-radius:999px;padding:0 16px;font-size:1.7dvh;font-weight:700;background:linear-gradient(180deg,#e50914,#a30008)}
+.typebox .del{background:linear-gradient(180deg,#48484f,#1d1d21);padding:0 13px}
+.extra{display:grid;grid-template-columns:1fr 1fr;gap:3%}
+.extra button{height:4dvh;border-radius:999px;font-size:1.5dvh;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.07))}
+#msg{height:1.7dvh;text-align:center;color:#c9c9d1;font-size:1.35dvh;white-space:nowrap;overflow:hidden}
+</style></head><body>
+<div class="remote">
+<div class="mic">● MIC &nbsp;<span class="dot" id="dot"></span></div>
+<div class="row3"><button class="mode" onclick="send('tv')"><span>tv</span></button><button class="mode" onclick="send('av')">a/v</button><button class="mode" onclick="send('power')"><span>box</span></button></div>
+<div class="row3"><button class="pill" onclick="send('live')">live</button><button class="pill rec" onclick="send('rec')">rec <i>●</i></button><button class="pill" onclick="send('guide')">guide</button></div>
+<div class="dpad"><button id="up" data-hold="up">▲</button><button id="left" data-hold="left">◀</button><button id="ok" onclick="send('ok')">OK</button><button id="right" data-hold="right">▶</button><button id="down" data-hold="down">▼</button></div>
+<div class="row3"><button class="round" onclick="send('back')">↩</button><button class="round assistant" onclick="send('mic')"><b>●</b><b>●</b><b>●</b><b>●</b></button><button class="round" onclick="send('menu')">☰</button></div>
+<div class="volch"><div class="rocker"><button data-hold="volup">＋</button><small>VOL</small><button data-hold="voldown">－</button></div><button class="home" onclick="send('home')">⌂</button><div class="rocker"><button data-hold="chup">∧</button><small>CH</small><button data-hold="chdown">∨</button></div></div>
+<div class="apps"><button class="app nf" onclick="send('netflix')">NETFLIX</button><button class="app yt" onclick="send('youtube')"><i>▶</i>YouTube</button><button class="app pr" onclick="send('prime')">prime video</button></div>
+<div class="nums" id="nums"></div>
+<div class="brand"><b>airtel</b> <span>Xstream</span></div>
+<div class="typebox"><input id="kb" placeholder="⌨ Type here - it goes to the TV" autocomplete="off"><button class="del" onclick="send('del')">⌫</button><button onclick="sendText()">Send</button></div>
+<div class="extra"><button onclick="send('mouse')">🖱 Mouse On/Off</button><button onclick="send('settings')">⚙ Settings</button></div>
+<div id="msg"></div>
+</div>
+<script>
+let nums=document.getElementById('nums');
+[1,2,3,4,5,6,7,8,9].forEach(n=>nums.innerHTML+=`<button class="num" onclick="send('num${n}')">${n}</button>`);
+nums.innerHTML+=`<button class="num" onclick="send('mute')">🔇</button><button class="num" onclick="send('num0')">0</button><button class="num" onclick="send('color')"><span style="color:#f00">●</span><span style="color:#0c0">●</span><span style="color:#fc0">●</span><span style="color:#39f">●</span></button>`;
+async function send(a){navigator.vibrate&&navigator.vibrate(15);try{let r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:a})});let d=await r.json();msg(d.ok?'✓ '+a:'✗ box not found')}catch(e){msg('✗ cannot connect to server')}}
+async function sendText(){let k=document.getElementById('kb');if(!k.value)return;navigator.vibrate&&navigator.vibrate(15);try{let r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'text',text:k.value})});let d=await r.json();if(d.ok){k.value='';msg('✓ Typed on the TV')}else msg('✗ box not found')}catch(e){msg('✗ cannot connect to server')}}
+function msg(t){document.getElementById('msg').textContent=t}
+// Hold: keep a button pressed and the mouse cursor keeps moving (speed too),
+// and the page scrolls at the edges - like a physical remote. Before, onclick sent
+// one keyevent on release only, so hold never worked.
+async function hold(dir,phase){try{let r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'hold',dir:dir,phase:phase})});let d=await r.json();if(!d.ok)msg('✗ box not found')}catch(e){msg('✗ cannot connect to server')}}
+document.querySelectorAll('[data-hold]').forEach(b=>{
+ let dir=b.dataset.hold,timer=null,active=false;
+ function start(e){e.preventDefault();if(active)return;active=true;b.classList.add('held');
+  navigator.vibrate&&navigator.vibrate(15);hold(dir,'start');
+  timer=setInterval(()=>hold(dir,'start'),2000);} // heartbeat: keep the hold alive
+ function stop(e){if(!active)return;active=false;b.classList.remove('held');
+  clearInterval(timer);timer=null;hold(dir,'stop');}
+ b.addEventListener('pointerdown',start);
+ b.addEventListener('pointerup',stop);
+ b.addEventListener('pointercancel',stop);
+ b.addEventListener('lostpointercapture',stop);
+ b.addEventListener('contextmenu',e=>e.preventDefault());
+});
+document.getElementById('kb').addEventListener('keydown',e=>{if(e.key==='Enter')sendText()});
+async function st(){try{let d=await(await fetch('/api/status')).json();document.getElementById('dot').className='dot'+(d.ok?' on':'');msg(d.ok?'Box connected ('+d.box+')':'Box offline - check power')}catch(e){}}
+st();setInterval(st,8000);
+</script></body></html>

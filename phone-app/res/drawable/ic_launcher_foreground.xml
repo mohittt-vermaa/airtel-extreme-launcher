@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Liquid-glass TV with a home mark: translucent glass screen, bright
+     rim light, house inside, soft stand. Safe zone = centre 66dp. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- ambient glow -->
+    <path android:fillColor="#268B9DFF"
+        android:pathData="M54,14 a40,40 0 1,0 0.1,0 Z"/>
+    <!-- glass screen -->
+    <path android:fillColor="#2E8B9DFF"
+        android:pathData="M30,32 h48 a8,8 0 0,1 8,8 v26 a8,8 0 0,1 -8,8 h-48 a8,8 0 0,1 -8,-8 v-26 a8,8 0 0,1 8,-8 Z"/>
+    <!-- glass sheen -->
+    <path android:fillColor="#33FFFFFF"
+        android:pathData="M30,32 h26 l-18,42 h-8 a8,8 0 0,1 -8,-8 v-26 a8,8 0 0,1 8,-8 Z"/>
+    <!-- rim light -->
+    <path android:strokeColor="#E8EEF9" android:strokeWidth="3.2"
+        android:strokeLineCap="round" android:fillColor="#00000000"
+        android:pathData="M30,32 h48 a8,8 0 0,1 8,8 v26 a8,8 0 0,1 -8,8 h-48 a8,8 0 0,1 -8,-8 v-26 a8,8 0 0,1 8,-8 Z"/>
+    <!-- home mark -->
+    <path android:fillColor="#F4F6FA"
+        android:pathData="M54,42 L68,55 h-4.5 v11 a2,2 0 0,1 -2,2 h-15 a2,2 0 0,1 -2,-2 v-11 H40 Z"/>
+    <!-- door cut in accent -->
+    <path android:fillColor="#8B9DFF"
+        android:pathData="M50.5,68 v-7 a3.5,3.5 0 0,1 7,0 v7 Z"/>
+    <!-- stand -->
+    <path android:strokeColor="#A7ADBA" android:strokeWidth="3.4"
+        android:strokeLineCap="round" android:fillColor="#00000000"
+        android:pathData="M40,82 h28"/>
+    <!-- status dot -->
+    <path android:fillColor="#5EE0A0"
+        android:pathData="M79,27 a3.4,3.4 0 1,0 0.1,0 Z"/>
+</vector>

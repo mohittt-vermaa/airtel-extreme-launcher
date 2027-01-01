@@ -1,0 +1,8 @@
+dist/
+apks/
+*.apk
+*.idsig
+__pycache__/
+*.pyc
+homeoverride/assets/*.mp4
+homeoverride/assets/*.jpg
